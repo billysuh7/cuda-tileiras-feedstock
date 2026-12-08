@@ -1,4 +1,4 @@
-{% set version = "13.5.37" %}
+{% set version = "13.5.79" %}
 {% set arm_variant_type = arm_variant_type | default("sbsa") %}
 {% set cuda_version = "13.5" %}
 {% set platform = "linux-x86_64" %}  # [linux64]
@@ -10,10 +10,10 @@
 
 {% set soname = version.split(".")[0] %}
 
-{% set sha256 = "3fa783dd62c167307992e04cdb8ea15a75e3826d592694e129e24d174d4731df" %}  # [linux64]
-{% set sha256 = "355e2f1c807b6706fb52a15b55f15bd82c5d90effdd4ef2403204ce11c661608" %}  # [linux and aarch64]
-{% set sha256 = "518dd84c9ee760d9a4b0e3ea9cdbf0570ada11bd8764ac64ba20dd109e25a043" %}  # [win64]
-{% set sha256 = "bb2fc58d67f0b1a41846d850f9fda5b209fcbcc804fd8e541a203f5a6c0674e3" %}  # [win and arm64]
+{% set sha256 = "77d8f5ce84e8845d3156238856e890e2aad3f3585ee8be96be0a8409c5633c43" %}  # [linux64]
+{% set sha256 = "966f6c8215ec4b0c2a13838c924355a4d88ae4d850e63ed7340e14db89d0ad18" %}  # [linux and aarch64]
+{% set sha256 = "a04e9c86c3553f89b2d54f93dabd4c1862386f9aef709dc6ddfc8b627cdec38f" %}  # [win64]
+{% set sha256 = "f9be34e21fd337bde6f2e03727b8f2024786247845b2daec2648294979e97024" %}  # [win and arm64]
 
 package:
   name: cuda-tileiras-split
@@ -51,6 +51,7 @@ outputs:
         - {{ pin_compatible("cuda-version", max_pin="x.x") }}
         - cuda-nvcc-tools
         - cuda-nvvm-impl
+        - libnvjitlink
     test:
       commands:
         - test -f $PREFIX/bin/tileiras                    # [linux]
